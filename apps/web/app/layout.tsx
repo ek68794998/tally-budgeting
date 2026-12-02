@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     ],
   },
   manifest: "/site.webmanifest",
-  title: "tally",
+  title: `tally${process.env.NODE_ENV === "development" ? " | Dev" : ""}`,
 };
 
 const RootLayout: React.FC<React.PropsWithChildren> = async ({ children }) => {

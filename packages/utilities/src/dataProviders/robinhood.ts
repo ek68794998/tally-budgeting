@@ -214,10 +214,7 @@ export class RobinhoodDataProvider implements DataProvider<StatementRow> {
       return (
         transCode === "Buy" ||
         transCode === "Sell" ||
-        !!(
-          /Dividend\s*Reinvestment/i.exec(typedInputRow.Description) ||
-          /balance\s*payment/.exec(typedInputRow.Description)
-        )
+        !!/balance\s*payment/.exec(typedInputRow.Description)
       );
     }
 
