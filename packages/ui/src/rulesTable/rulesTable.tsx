@@ -13,13 +13,18 @@ import {
 } from "@heroui/react";
 import { type TransactionRule } from "@tally/data-models/contracts/transactionRule";
 import { useTranslations } from "next-intl";
-import { type Key, type ReactNode } from "react";
+import { type Key, type ReactNode, useMemo } from "react";
 import { ConfirmationModal } from "../common/confirmationModal";
 import { useCategories } from "../hooks/store/useCategories";
 import { getRuleRowKey, useRulesTable } from "./hooks/useRulesTable";
 import { RuleEditModal } from "./ruleEditModal";
 import { RuleRowDropdown } from "./ruleRowDropdown";
 import { RulesTableControls } from "./rulesTableControls";
+
+interface RuleRow {
+  rule: TransactionRule;
+  subcategoryLabel: string | undefined;
+}
 
 export const RulesTable: React.FC = () => {
   const { subcategories } = useCategories();
@@ -45,6 +50,18 @@ export const RulesTable: React.FC = () => {
   } = useRulesTable();
   const t = useTranslations("rules");
 
+  const rows = useMemo<RuleRow[]>(
+    // The table caches rendered rows by item identity, so the category label must be part of each
+    // item; otherwise rows rendered before categories load are never refreshed.
+    () =>
+      displayedRules.map((rule) => ({
+        rule,
+        subcategoryLabel: subcategories.find((c) => c.id === rule.subcategoryId)
+          ?.label,
+      })),
+    [displayedRules, subcategories],
+  );
+
   type RuleKey = keyof (typeof displayedRules)[number];
   type ColumnKey = RuleKey | "actions";
 
@@ -58,12 +75,15 @@ export const RulesTable: React.FC = () => {
     { key: "actions", label: "" },
   ];
 
-  const getRowValue = (item: TransactionRule, key: Key): ReactNode => {
+  const getRowValue = (
+    { rule: item, subcategoryLabel }: RuleRow,
+    key: Key,
+  ): ReactNode => {
     switch (key) {
       case "merchantName":
         return item.merchantName;
       case "subcategoryId":
-        return subcategories.find((c) => c.id === item.subcategoryId)?.label;
+        return subcategoryLabel;
       case "matcher":
         const regexString = `/${item.matcher.pattern}/${item.matcher.flags}`;
         return <Code>{regexString}</Code>;
@@ -107,11 +127,11 @@ export const RulesTable: React.FC = () => {
         </TableHeader>
         <TableBody
           isLoading={isLoading}
-          items={displayedRules}
+          items={rows}
           loadingContent={<Spinner />}
         >
           {(item) => (
-            <TableRow key={getRuleRowKey(item)}>
+            <TableRow key={getRuleRowKey(item.rule)}>
               {(columnKey) => (
                 <TableCell>{getRowValue(item, columnKey)}</TableCell>
               )}
