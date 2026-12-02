@@ -17,7 +17,7 @@ import { useTranslations } from "next-intl";
 import { SelectAccount } from "../common/selectAccount";
 import { SelectSubcategory } from "../common/selectSubcategory";
 import { formatCurrency } from "../format";
-import { EditModalFooter } from "../modal/editModalFooter";
+import { EditModalForm } from "../modal/editModalForm";
 import { TransactionEditDirectionButtons } from "./transactionEditDirectionButtons";
 import { TransactionHappinessSelect } from "./transactionHappinessSelect";
 import { useTransactionForm } from "./useTransactionForm";
@@ -86,69 +86,7 @@ export const TransactionEditModal: React.FC<Props> = ({
                   })
                 : t("transactions.table.addOne")}
             </ModalHeader>
-            <ModalBody>
-              <TransactionEditDirectionButtons
-                direction={transactionType}
-                onChange={setTransactionType}
-              />
-              <Input
-                label={t("transactions.columns.merchant")}
-                onValueChange={setMerchantName}
-                value={merchantName}
-              />
-              <SelectSubcategory
-                label={t("transactions.columns.category")}
-                onChange={(subcategory) => setSubcategoryId(subcategory.id)}
-                value={subcategoryId}
-              />
-              <SelectAccount
-                label={t("transactions.columns.account")}
-                onChange={(account) => setAccountId(account.id)}
-                value={accountId}
-              />
-              <NumberInput
-                formatOptions={{
-                  currency: "USD",
-                  maximumFractionDigits: 2,
-                  style: "currency",
-                }}
-                label={t("transactions.columns.amount")}
-                minValue={0}
-                onValueChange={setAmount}
-                value={amount}
-              />
-              <DatePicker
-                granularity="day"
-                label={t("transactions.columns.date")}
-                onChange={setDate}
-                value={date}
-              />
-              <TransactionHappinessSelect
-                onChange={setHappiness}
-                value={happiness}
-              />
-              <Textarea
-                label={t("transactions.columns.notes")}
-                onValueChange={setNotes}
-                rows={3}
-                value={notes}
-              />
-              <Switch
-                isSelected={isOneTime}
-                onValueChange={setIsOneTime}
-                size="sm"
-              >
-                <div className="flex flex-col">
-                  <span className="text-sm">
-                    {t("transactions.oneTime.label")}
-                  </span>
-                  <span className="text-default-500 text-xs">
-                    {t("transactions.oneTime.description")}
-                  </span>
-                </div>
-              </Switch>
-            </ModalBody>
-            <EditModalFooter
+            <EditModalForm
               isSaveDisabled={!canSave}
               onClose={onClose}
               onSave={async (createMore) => {
@@ -175,7 +113,70 @@ export const TransactionEditModal: React.FC<Props> = ({
                 })
               }
               showCreateMore={!transaction?.merchant}
-            />
+            >
+              <ModalBody>
+                <TransactionEditDirectionButtons
+                  direction={transactionType}
+                  onChange={setTransactionType}
+                />
+                <Input
+                  label={t("transactions.columns.merchant")}
+                  onValueChange={setMerchantName}
+                  value={merchantName}
+                />
+                <SelectSubcategory
+                  label={t("transactions.columns.category")}
+                  onChange={(subcategory) => setSubcategoryId(subcategory.id)}
+                  value={subcategoryId}
+                />
+                <SelectAccount
+                  label={t("transactions.columns.account")}
+                  onChange={(account) => setAccountId(account.id)}
+                  value={accountId}
+                />
+                <NumberInput
+                  formatOptions={{
+                    currency: "USD",
+                    maximumFractionDigits: 2,
+                    style: "currency",
+                  }}
+                  label={t("transactions.columns.amount")}
+                  minValue={0}
+                  onValueChange={setAmount}
+                  value={amount}
+                />
+                <DatePicker
+                  granularity="day"
+                  label={t("transactions.columns.date")}
+                  onChange={setDate}
+                  value={date}
+                />
+                <TransactionHappinessSelect
+                  onChange={setHappiness}
+                  value={happiness}
+                />
+                <Textarea
+                  label={t("transactions.columns.notes")}
+                  onValueChange={setNotes}
+                  rows={3}
+                  value={notes}
+                />
+                <Switch
+                  isSelected={isOneTime}
+                  onValueChange={setIsOneTime}
+                  size="sm"
+                >
+                  <div className="flex flex-col">
+                    <span className="text-sm">
+                      {t("transactions.oneTime.label")}
+                    </span>
+                    <span className="text-default-500 text-xs">
+                      {t("transactions.oneTime.description")}
+                    </span>
+                  </div>
+                </Switch>
+              </ModalBody>
+            </EditModalForm>
           </>
         )}
       </ModalContent>
