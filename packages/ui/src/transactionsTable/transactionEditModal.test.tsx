@@ -3,7 +3,7 @@ import { addToast, type useDisclosure } from "@heroui/react";
 import { buildTransaction } from "@tally/data-models/testing/fixtures";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { EditModalFooter } from "../modal/editModalFooter";
+import { EditModalForm } from "../modal/editModalForm";
 import { TransactionEditModal } from "./transactionEditModal";
 
 vi.mock("@heroui/react", async (importOriginal) => ({
@@ -16,8 +16,10 @@ vi.mock("../common/selectAccount", () => ({
 vi.mock("../common/selectSubcategory", () => ({
   SelectSubcategory: vi.fn(() => <div data-testid="select-subcategory" />),
 }));
-vi.mock("../modal/editModalFooter", () => ({
-  EditModalFooter: vi.fn(() => <div data-testid="edit-modal-footer" />),
+vi.mock("../modal/editModalForm", () => ({
+  EditModalForm: vi.fn(({ children }: { children: React.ReactNode }) => (
+    <div data-testid="edit-modal-form">{children}</div>
+  )),
 }));
 vi.mock("./transactionEditDirectionButtons", () => ({
   TransactionEditDirectionButtons: vi.fn(() => <div data-testid="direction" />),
@@ -33,7 +35,7 @@ const modalState = dangerouslyMockPartial<ReturnType<typeof useDisclosure>>({
   onOpenChange: vi.fn(),
 });
 
-const lastFooterProps = () => vi.mocked(EditModalFooter).mock.lastCall?.[0];
+const lastFormProps = () => vi.mocked(EditModalForm).mock.lastCall?.[0];
 
 describe("TransactionEditModal", () => {
   beforeEach(() => {
@@ -54,12 +56,12 @@ describe("TransactionEditModal", () => {
     expect(
       screen.getByText("Edit $4.50 transaction with Coffee Shop"),
     ).toBeInTheDocument();
-    expect(lastFooterProps()).toMatchObject({
+    expect(lastFormProps()).toMatchObject({
       isSaveDisabled: false,
       showCreateMore: false,
     });
 
-    await act(() => lastFooterProps()?.onSave(false) ?? Promise.resolve());
+    await act(() => lastFormProps()?.onSave(false) ?? Promise.resolve());
 
     expect(onSaveAsync).toHaveBeenCalledWith({
       ...coffee,
@@ -78,12 +80,12 @@ describe("TransactionEditModal", () => {
     );
 
     expect(screen.getByText("New Transaction")).toBeInTheDocument();
-    expect(lastFooterProps()).toMatchObject({
+    expect(lastFormProps()).toMatchObject({
       isSaveDisabled: true,
       showCreateMore: true,
     });
 
-    await act(() => lastFooterProps()?.onSave(true) ?? Promise.resolve());
+    await act(() => lastFormProps()?.onSave(true) ?? Promise.resolve());
 
     expect(addToast).toHaveBeenCalledWith(
       expect.objectContaining({ color: "success" }),
@@ -109,7 +111,7 @@ describe("TransactionEditModal", () => {
 
     fireEvent.click(screen.getByRole("switch", { name: /One-time Purchase/u }));
 
-    await act(() => lastFooterProps()?.onSave(false) ?? Promise.resolve());
+    await act(() => lastFormProps()?.onSave(false) ?? Promise.resolve());
 
     expect(onSaveAsync).toHaveBeenCalledWith(
       expect.objectContaining({ isOneTime: true }),
@@ -125,7 +127,7 @@ describe("TransactionEditModal", () => {
       />,
     );
 
-    lastFooterProps()?.onSaveError(new Error("nope"));
+    lastFormProps()?.onSaveError(new Error("nope"));
 
     expect(addToast).toHaveBeenCalledWith(
       expect.objectContaining({ color: "danger" }),
@@ -141,6 +143,6 @@ describe("TransactionEditModal", () => {
       />,
     );
 
-    expect(screen.queryByTestId("edit-modal-footer")).toBeNull();
+    expect(screen.queryByTestId("edit-modal-form")).toBeNull();
   });
 });

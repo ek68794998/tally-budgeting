@@ -3,15 +3,17 @@ import { addToast, type useDisclosure } from "@heroui/react";
 import { buildCategory } from "@tally/data-models/testing/fixtures";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { EditModalFooter } from "../../modal/editModalFooter";
+import { EditModalForm } from "../../modal/editModalForm";
 import { CategoryEditModal } from "./categoryEditModal";
 
 vi.mock("@heroui/react", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@heroui/react")>()),
   addToast: vi.fn(),
 }));
-vi.mock("../../modal/editModalFooter", () => ({
-  EditModalFooter: vi.fn(() => <div data-testid="edit-modal-footer" />),
+vi.mock("../../modal/editModalForm", () => ({
+  EditModalForm: vi.fn(({ children }: { children: React.ReactNode }) => (
+    <div data-testid="edit-modal-form">{children}</div>
+  )),
 }));
 
 const modalState = dangerouslyMockPartial<ReturnType<typeof useDisclosure>>({
@@ -19,7 +21,7 @@ const modalState = dangerouslyMockPartial<ReturnType<typeof useDisclosure>>({
   onOpenChange: vi.fn(),
 });
 
-const lastFooterProps = () => vi.mocked(EditModalFooter).mock.lastCall?.[0];
+const lastFormProps = () => vi.mocked(EditModalForm).mock.lastCall?.[0];
 
 describe("CategoryEditModal", () => {
   beforeEach(() => {
@@ -43,7 +45,7 @@ describe("CategoryEditModal", () => {
     fireEvent.change(screen.getByLabelText("Label"), {
       target: { value: "Groceries" },
     });
-    await act(() => lastFooterProps()?.onSave(false) ?? Promise.resolve());
+    await act(() => lastFormProps()?.onSave(false) ?? Promise.resolve());
 
     expect(onSaveAsync).toHaveBeenCalledWith({
       ...category,
@@ -51,7 +53,7 @@ describe("CategoryEditModal", () => {
     });
 
     act(() => {
-      lastFooterProps()?.onSaveError(new Error("nope"));
+      lastFormProps()?.onSaveError(new Error("nope"));
     });
 
     expect(addToast).toHaveBeenCalledWith(
@@ -69,7 +71,7 @@ describe("CategoryEditModal", () => {
     );
 
     expect(screen.getByText("New Category")).toBeInTheDocument();
-    expect(lastFooterProps()?.isSaveDisabled).toBe(true);
+    expect(lastFormProps()?.isSaveDisabled).toBe(true);
   });
 
   it("stays closed without a category", () => {
@@ -81,6 +83,6 @@ describe("CategoryEditModal", () => {
       />,
     );
 
-    expect(screen.queryByTestId("edit-modal-footer")).toBeNull();
+    expect(screen.queryByTestId("edit-modal-form")).toBeNull();
   });
 });
