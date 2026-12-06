@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@ekumlin/typescript-toolkit": "1.2.0",
-    "zod": "^4.6.7"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@tally/eslint-config": "workspace:*",
