@@ -28,8 +28,9 @@ export const applyPagination = <DB, TB extends keyof DB & string, O>(
   return query.limit(limit).offset(offset);
 };
 
+/** Builds a "contains" pattern, escaping LIKE wildcards so they match literally. */
 export const buildLikePattern = (value: unknown): string =>
-  `%${String(value)}%`;
+  `%${String(value).replace(/[\\%_]/g, "\\$&")}%`;
 
 // node-pg serializes JS arrays as Postgres array literals, so every jsonb write must go through here.
 export const toJsonb = (value: unknown) =>

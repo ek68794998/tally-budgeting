@@ -70,11 +70,11 @@ describe("TransactionsTableControls", () => {
       target: { value: "coffee" },
     });
 
-    expect(onFilterChange).not.toHaveBeenCalledWith("merchant like 'coffee'");
+    expect(onFilterChange).not.toHaveBeenCalledWith("text like 'coffee'");
 
     flushDebounce();
 
-    expect(onFilterChange).toHaveBeenLastCalledWith("merchant like 'coffee'");
+    expect(onFilterChange).toHaveBeenLastCalledWith("text like 'coffee'");
   });
 
   it("shows sorted account and category filters and applies them", () => {

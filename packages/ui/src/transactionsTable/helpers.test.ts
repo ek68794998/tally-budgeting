@@ -80,7 +80,7 @@ describe("buildTransactionsFilter", () => {
       },
     },
     {
-      expected: "merchant like 'Joe''s'",
+      expected: "text like 'Joe''s'",
       input: {
         accountIds: "all",
         oneTimeOnly: false,
@@ -95,6 +95,16 @@ describe("buildTransactionsFilter", () => {
         oneTimeOnly: false,
         searchValue: "",
         subcategoryIds: new Set([5]),
+      },
+    },
+    {
+      expected:
+        "text like 'Kroger' and account in '1' and subcategory in '5,6' and oneTime eq true",
+      input: {
+        accountIds: new Set([1]),
+        oneTimeOnly: true,
+        searchValue: "Kroger",
+        subcategoryIds: new Set([5, 6]),
       },
     },
     {
