@@ -1,4 +1,4 @@
-import { Migrator } from "kysely";
+import { Migrator } from "kysely/migration";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { telemetry } from "../telemetry/telemetry";
 import { migrateToLatestAsync } from "./migrate";

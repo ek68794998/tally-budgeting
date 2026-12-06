@@ -1,4 +1,4 @@
-import { Migrator } from "kysely";
+import { Migrator } from "kysely/migration";
 import { telemetry } from "../telemetry/telemetry";
 import { getDatabase } from "./database";
 import { migrationProvider } from "./migrations/migrationProvider";

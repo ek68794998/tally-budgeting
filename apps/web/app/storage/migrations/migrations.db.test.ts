@@ -1,4 +1,5 @@
-import { type Kysely, Migrator, NO_MIGRATIONS, sql } from "kysely";
+import { type Kysely, sql } from "kysely";
+import { Migrator, NO_MIGRATIONS } from "kysely/migration";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { type Database } from "../database";
 import {

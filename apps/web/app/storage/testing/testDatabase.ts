@@ -1,7 +1,8 @@
 import { openAsBlob } from "node:fs";
 import { dangerouslyCoerceType } from "@ekumlin/typescript-toolkit/testing";
 import { PGlite, types } from "@electric-sql/pglite";
-import { Kysely, Migrator, PostgresDialect, sql } from "kysely";
+import { Kysely, PostgresDialect, sql } from "kysely";
+import { Migrator } from "kysely/migration";
 import { type Pool } from "pg";
 import { inject } from "vitest";
 import { type Database } from "../database";

@@ -1,4 +1,5 @@
-import { type Kysely, type Migration } from "kysely";
+import { type Kysely } from "kysely";
+import { type Migration } from "kysely/migration";
 
 const upAsync = async (db: Kysely<unknown>): Promise<void> => {
   await db.schema
