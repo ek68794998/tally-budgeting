@@ -65,3 +65,4 @@ All generated code must past type checks and linting.
 ## Project-Specific Patterns
 
 - The web app doesn't use path aliases like `@/`. All imports are relative or workspace references.
+- Prefer exact versions for NPM packages instead of `^` versions to avoid an install unexpectedly upgrading versions.
