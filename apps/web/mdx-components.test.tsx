@@ -3,6 +3,8 @@ import { type MDXComponents } from "mdx/types";
 import { describe, expect, it } from "vitest";
 import { useMDXComponents } from "./mdx-components";
 
+const Blockquote: MDXComponents["blockquote"] = () => null;
+
 describe("useMDXComponents", () => {
   it.each(["a", "code", "h2", "h3", "li", "ol", "p", "strong", "ul"] as const)(
     "styles <%s> while keeping its content",
@@ -22,8 +24,6 @@ describe("useMDXComponents", () => {
   );
 
   it("keeps components that it does not override", () => {
-    const Blockquote: MDXComponents["blockquote"] = () => null;
-
     expect(useMDXComponents({ blockquote: Blockquote }).blockquote).toBe(
       Blockquote,
     );

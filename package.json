@@ -24,7 +24,7 @@
     "test:watch": "vitest"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.5",
+    "@biomejs/biome": "2.6.10",
     "@vitest/coverage-v8": "4.1.12",
     "happy-dom": "20.8.9",
     "turbo": "2.11.10",
