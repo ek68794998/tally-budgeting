@@ -5,7 +5,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ModalDefaultAsset } from "../common/modalDefault";
 import { SelectProvider } from "../common/selectProvider";
-import { EditModalFooter } from "../modal/editModalFooter";
+import { EditModalForm } from "../modal/editModalForm";
 import { buildSelection, heroUiCollectionStubs } from "../testing/heroUi";
 import { AssetEditModal } from "./assetEditModal";
 
@@ -16,8 +16,10 @@ vi.mock("@heroui/react", async (importOriginal) => {
 vi.mock("../common/selectProvider", () => ({
   SelectProvider: vi.fn(() => <div data-testid="select-provider" />),
 }));
-vi.mock("../modal/editModalFooter", () => ({
-  EditModalFooter: vi.fn(() => <div data-testid="edit-modal-footer" />),
+vi.mock("../modal/editModalForm", () => ({
+  EditModalForm: vi.fn(({ children }: { children: React.ReactNode }) => (
+    <div data-testid="edit-modal-form">{children}</div>
+  )),
 }));
 
 const modalState = dangerouslyMockPartial<ReturnType<typeof useDisclosure>>({
@@ -25,7 +27,7 @@ const modalState = dangerouslyMockPartial<ReturnType<typeof useDisclosure>>({
   onOpenChange: vi.fn(),
 });
 
-const lastFooterProps = () => vi.mocked(EditModalFooter).mock.lastCall?.[0];
+const lastFormProps = () => vi.mocked(EditModalForm).mock.lastCall?.[0];
 
 const renderModal = (
   asset: Parameters<typeof AssetEditModal>[0]["asset"],
@@ -70,7 +72,7 @@ describe("AssetEditModal", () => {
         name: "Chase Bank",
       });
     });
-    await act(() => lastFooterProps()?.onSave(false) ?? Promise.resolve());
+    await act(() => lastFormProps()?.onSave(false) ?? Promise.resolve());
 
     expect(onSaveAsync).toHaveBeenCalledWith({
       ...house,
@@ -80,7 +82,7 @@ describe("AssetEditModal", () => {
     });
 
     act(() => {
-      lastFooterProps()?.onSaveError(new Error("nope"));
+      lastFormProps()?.onSaveError(new Error("nope"));
     });
 
     expect(addToast).toHaveBeenCalledOnce();
@@ -90,12 +92,12 @@ describe("AssetEditModal", () => {
     renderModal(ModalDefaultAsset, true);
 
     expect(screen.getByText("New Asset")).toBeInTheDocument();
-    expect(lastFooterProps()?.isSaveDisabled).toBe(true);
+    expect(lastFormProps()?.isSaveDisabled).toBe(true);
   });
 
   it("stays closed without an asset", () => {
     renderModal(null);
 
-    expect(lastFooterProps()).toBeUndefined();
+    expect(lastFormProps()).toBeUndefined();
   });
 });

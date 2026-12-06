@@ -14,7 +14,7 @@ import { type TransactionRule } from "@tally/data-models/contracts/transactionRu
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { SelectSubcategory } from "../common/selectSubcategory";
-import { EditModalFooter } from "../modal/editModalFooter";
+import { EditModalForm } from "../modal/editModalForm";
 import {
   getAutoRegexStringFromMerchantName,
   getRegexFlags,
@@ -86,52 +86,7 @@ export const RuleEditModal: React.FC<Props> = ({
                   })
                 : t("rules.listControls.addOne")}
             </ModalHeader>
-            <ModalBody>
-              <RuleEditMerchantMatchAlert
-                isRegexMismatch={isRegexMismatch}
-                merchantToMatch={merchantToMatch}
-              />
-              <SelectSubcategory
-                label={t("rules.columns.category")}
-                onChange={(subcategory) => setSubcategoryId(subcategory.id)}
-                value={subcategoryId}
-              />
-              <Input
-                label={t("rules.columns.merchant")}
-                onValueChange={(value) => {
-                  setMerchantName(value);
-
-                  if (!isRegexDirty) {
-                    const autoRegex = getAutoRegexStringFromMerchantName(value);
-                    setRegex(autoRegex);
-                  }
-                }}
-                value={merchantName}
-              />
-              <Input
-                classNames={{
-                  innerWrapper: "font-mono leading-[110%]",
-                }}
-                description={
-                  <Checkbox
-                    isSelected={!ignoreCase}
-                    onValueChange={(v) => setIgnoreCase(!v)}
-                    size="sm"
-                  >
-                    {t("rules.edit.regexCaseSensitive")}
-                  </Checkbox>
-                }
-                endContent={`/${regexFlags || ""}`}
-                label={t("rules.columns.regex")}
-                onValueChange={(value) => {
-                  setRegex(value);
-                  setIsRegexDirty(true);
-                }}
-                startContent={"/"}
-                value={regex}
-              />
-            </ModalBody>
-            <EditModalFooter
+            <EditModalForm
               isSaveDisabled={!canSave}
               onClose={onClose}
               onSave={async () => {
@@ -154,7 +109,54 @@ export const RuleEditModal: React.FC<Props> = ({
                   title: t("rules.edit.failureTitle"),
                 })
               }
-            />
+            >
+              <ModalBody>
+                <RuleEditMerchantMatchAlert
+                  isRegexMismatch={isRegexMismatch}
+                  merchantToMatch={merchantToMatch}
+                />
+                <SelectSubcategory
+                  label={t("rules.columns.category")}
+                  onChange={(subcategory) => setSubcategoryId(subcategory.id)}
+                  value={subcategoryId}
+                />
+                <Input
+                  label={t("rules.columns.merchant")}
+                  onValueChange={(value) => {
+                    setMerchantName(value);
+
+                    if (!isRegexDirty) {
+                      const autoRegex =
+                        getAutoRegexStringFromMerchantName(value);
+                      setRegex(autoRegex);
+                    }
+                  }}
+                  value={merchantName}
+                />
+                <Input
+                  classNames={{
+                    innerWrapper: "font-mono leading-[110%]",
+                  }}
+                  description={
+                    <Checkbox
+                      isSelected={!ignoreCase}
+                      onValueChange={(v) => setIgnoreCase(!v)}
+                      size="sm"
+                    >
+                      {t("rules.edit.regexCaseSensitive")}
+                    </Checkbox>
+                  }
+                  endContent={`/${regexFlags || ""}`}
+                  label={t("rules.columns.regex")}
+                  onValueChange={(value) => {
+                    setRegex(value);
+                    setIsRegexDirty(true);
+                  }}
+                  startContent={"/"}
+                  value={regex}
+                />
+              </ModalBody>
+            </EditModalForm>
           </>
         )}
       </ModalContent>

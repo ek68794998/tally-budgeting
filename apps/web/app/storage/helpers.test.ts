@@ -8,6 +8,7 @@ describe("storage.helpers", () => {
       ["", "%%"],
       [123, "%123%"],
       ["foo bar", "%foo bar%"],
+      ["50%_off\\", "%50\\%\\_off\\\\%"],
     ])("wraps %o in % wildcards → %s", (input, expected) => {
       expect(buildLikePattern(input)).toBe(expected);
     });

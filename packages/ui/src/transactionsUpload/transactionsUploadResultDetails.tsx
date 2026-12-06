@@ -38,6 +38,7 @@ interface Props {
   response: PostTransactionsUploadResponse;
 }
 
+const chipIconClassName = "ml-1";
 const chipIconSize = 16;
 
 const IconCategorized = IconCheck;
@@ -124,7 +125,12 @@ export const TransactionsUploadResultDetails: React.FC<Props> = ({
       <div className="flex gap-6">
         <Chip
           color="success"
-          startContent={<IconCategorized size={chipIconSize} />}
+          startContent={
+            <IconCategorized
+              className={chipIconClassName}
+              size={chipIconSize}
+            />
+          }
           variant="flat"
         >
           {t("upload.resultCard.countCategorized", {
@@ -133,7 +139,12 @@ export const TransactionsUploadResultDetails: React.FC<Props> = ({
         </Chip>
         <Chip
           color="warning"
-          startContent={<IconUncategorized size={chipIconSize} />}
+          startContent={
+            <IconUncategorized
+              className={chipIconClassName}
+              size={chipIconSize}
+            />
+          }
           variant="flat"
         >
           {t("upload.resultCard.countUncategorized", {
@@ -142,7 +153,9 @@ export const TransactionsUploadResultDetails: React.FC<Props> = ({
         </Chip>
         <Chip
           color="default"
-          startContent={<IconIgnored size={chipIconSize} />}
+          startContent={
+            <IconIgnored className={chipIconClassName} size={chipIconSize} />
+          }
           variant="flat"
         >
           {t("upload.resultCard.countIgnored", {
@@ -151,7 +164,9 @@ export const TransactionsUploadResultDetails: React.FC<Props> = ({
         </Chip>
         <Chip
           color="danger"
-          startContent={<IconFailed size={chipIconSize} />}
+          startContent={
+            <IconFailed className={chipIconClassName} size={chipIconSize} />
+          }
           variant="flat"
         >
           {t("upload.resultCard.countFailed", {

@@ -22,7 +22,7 @@ import { Dollars } from "@tally/utilities/financial/dollars";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { SelectProvider } from "../common/selectProvider";
-import { EditModalFooter } from "../modal/editModalFooter";
+import { EditModalForm } from "../modal/editModalForm";
 
 interface Props {
   asset: Asset | null;
@@ -75,48 +75,7 @@ export const AssetEditModal: React.FC<Props> = ({
         {(onClose) => (
           <>
             <ModalHeader>{title}</ModalHeader>
-            <ModalBody>
-              <Input
-                autoFocus={true}
-                label={t("assets.columns.name")}
-                onValueChange={setName}
-                value={name}
-              />
-              <Select
-                label={t("assets.columns.type")}
-                onSelectionChange={(keys) => {
-                  const { currentKey } = keys;
-                  setType(assetTypeSchema.parse(currentKey));
-                }}
-                selectedKeys={[type]}
-              >
-                {AssetTypeKeys.map((typeKey) => (
-                  <SelectItem key={typeKey}>
-                    {t(`assets.types.${typeKey}`, {
-                      plural: "no",
-                    })}
-                  </SelectItem>
-                ))}
-              </Select>
-              <SelectProvider
-                label={t("assets.columns.provider")}
-                onChange={(p) => setProvider(p.id)}
-                value={provider}
-              />
-              <NumberInput
-                formatOptions={{
-                  currency: "USD",
-                  maximumFractionDigits: 2,
-                  minimumFractionDigits: 0,
-                  style: "currency",
-                }}
-                label={t("assets.columns.value")}
-                minValue={0}
-                onValueChange={setValue}
-                value={value}
-              />
-            </ModalBody>
-            <EditModalFooter
+            <EditModalForm
               isSaveDisabled={!canSave}
               onClose={onClose}
               onSave={async () => {
@@ -136,7 +95,50 @@ export const AssetEditModal: React.FC<Props> = ({
                   title: t("error.api.errorTitle"),
                 })
               }
-            />
+            >
+              <ModalBody>
+                <Input
+                  autoFocus={true}
+                  label={t("assets.columns.name")}
+                  onValueChange={setName}
+                  value={name}
+                />
+                <Select
+                  disallowEmptySelection={true}
+                  label={t("assets.columns.type")}
+                  onSelectionChange={(keys) => {
+                    const { currentKey } = keys;
+                    setType(assetTypeSchema.parse(currentKey));
+                  }}
+                  selectedKeys={[type]}
+                >
+                  {AssetTypeKeys.map((typeKey) => (
+                    <SelectItem key={typeKey}>
+                      {t(`assets.types.${typeKey}`, {
+                        plural: "no",
+                      })}
+                    </SelectItem>
+                  ))}
+                </Select>
+                <SelectProvider
+                  label={t("assets.columns.provider")}
+                  onChange={(p) => setProvider(p.id)}
+                  value={provider}
+                />
+                <NumberInput
+                  formatOptions={{
+                    currency: "USD",
+                    maximumFractionDigits: 2,
+                    minimumFractionDigits: 0,
+                    style: "currency",
+                  }}
+                  label={t("assets.columns.value")}
+                  minValue={0}
+                  onValueChange={setValue}
+                  value={value}
+                />
+              </ModalBody>
+            </EditModalForm>
           </>
         )}
       </ModalContent>
