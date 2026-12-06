@@ -14,6 +14,7 @@ export const eslintConfigReactHooks = [
       ...pluginReactHooks.configs.recommended.rules,
       "react/react-in-jsx-scope": "off",
     },
-    settings: { react: { version: "detect" } },
+    // TODO: Restore "detect" once eslint-plugin-react supports ESLint 10; its detection calls the removed `context.getFilename()`.
+    settings: { react: { version: "19.1" } },
   },
 ];

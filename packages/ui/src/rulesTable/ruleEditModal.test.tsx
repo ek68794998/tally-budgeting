@@ -7,7 +7,7 @@ import {
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SelectSubcategory } from "../common/selectSubcategory";
-import { EditModalFooter } from "../modal/editModalFooter";
+import { EditModalForm } from "../modal/editModalForm";
 import { RuleEditMerchantMatchAlert } from "./ruleEditMerchantMatchAlert";
 import { RuleEditModal } from "./ruleEditModal";
 
@@ -18,8 +18,10 @@ vi.mock("@heroui/react", async (importOriginal) => ({
 vi.mock("../common/selectSubcategory", () => ({
   SelectSubcategory: vi.fn(() => <div data-testid="select-subcategory" />),
 }));
-vi.mock("../modal/editModalFooter", () => ({
-  EditModalFooter: vi.fn(() => <div data-testid="edit-modal-footer" />),
+vi.mock("../modal/editModalForm", () => ({
+  EditModalForm: vi.fn(({ children }: { children: React.ReactNode }) => (
+    <div data-testid="edit-modal-form">{children}</div>
+  )),
 }));
 vi.mock("./ruleEditMerchantMatchAlert", () => ({
   RuleEditMerchantMatchAlert: vi.fn(() => <div data-testid="match-alert" />),
@@ -30,7 +32,7 @@ const modalState = dangerouslyMockPartial<ReturnType<typeof useDisclosure>>({
   onOpenChange: vi.fn(),
 });
 
-const lastFooterProps = () => vi.mocked(EditModalFooter).mock.lastCall?.[0];
+const lastFormProps = () => vi.mocked(EditModalForm).mock.lastCall?.[0];
 const lastAlertProps = () =>
   vi.mocked(RuleEditMerchantMatchAlert).mock.lastCall?.[0];
 
@@ -80,7 +82,7 @@ describe("RuleEditModal", () => {
 
     expect(lastAlertProps()?.isRegexMismatch).toBe(true);
 
-    await act(() => lastFooterProps()?.onSave(false) ?? Promise.resolve());
+    await act(() => lastFormProps()?.onSave(false) ?? Promise.resolve());
 
     expect(onSaveAsync).toHaveBeenCalledWith({
       ...coffee,
@@ -90,7 +92,7 @@ describe("RuleEditModal", () => {
     });
 
     act(() => {
-      lastFooterProps()?.onSaveError(new Error("nope"));
+      lastFormProps()?.onSaveError(new Error("nope"));
     });
 
     expect(addToast).toHaveBeenCalledOnce();
@@ -105,7 +107,7 @@ describe("RuleEditModal", () => {
     });
 
     expect(screen.getByText("New Rule")).toBeInTheDocument();
-    expect(lastFooterProps()?.isSaveDisabled).toBe(true);
+    expect(lastFormProps()?.isSaveDisabled).toBe(true);
 
     const [merchantInput, regexInput] = screen.getAllByRole("textbox");
     fireEvent.change(merchantInput ?? document.body, {
@@ -113,7 +115,7 @@ describe("RuleEditModal", () => {
     });
 
     expect(regexInput).toHaveValue("Coffee");
-    expect(lastFooterProps()?.isSaveDisabled).toBe(false);
+    expect(lastFormProps()?.isSaveDisabled).toBe(false);
 
     fireEvent.change(regexInput ?? document.body, {
       target: { value: "(" },
@@ -123,12 +125,12 @@ describe("RuleEditModal", () => {
     });
 
     expect(regexInput).toHaveValue("(");
-    expect(lastFooterProps()?.isSaveDisabled).toBe(true);
+    expect(lastFormProps()?.isSaveDisabled).toBe(true);
   });
 
   it("stays closed without a rule", () => {
     renderModal({ rule: null });
 
-    expect(screen.queryByTestId("edit-modal-footer")).toBeNull();
+    expect(screen.queryByTestId("edit-modal-form")).toBeNull();
   });
 });

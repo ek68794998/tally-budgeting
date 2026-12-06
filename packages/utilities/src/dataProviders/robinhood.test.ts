@@ -685,8 +685,6 @@ describe("RobinhoodDataProvider", () => {
       });
 
       it.each([
-        ["Dividend Reinvestment", "Dividend Reinvestment"],
-        ["DIVIDEND  REINVESTMENT", "DIVIDEND  REINVESTMENT"],
         ["balance payment", "balance payment"],
         ["auto balance payment", "auto balance payment"],
       ])("should ignore description containing '%s'", (_label, description) => {

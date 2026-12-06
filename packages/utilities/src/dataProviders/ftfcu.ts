@@ -72,6 +72,7 @@ class FtfcuDataProvider implements DataProvider<StatementRow> {
     const { Description: description } = inputRow;
 
     const ignoredRegexMatchers = [
+      /-\s*EPAY/,
       /-\s*AUTOPAY/,
       /-\s*PAYMENT/,
       /(Withdrawal|Deposit)\s*.*(Xfer|Transfer|MoneyLine).*/i,

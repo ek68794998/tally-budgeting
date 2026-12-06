@@ -18,8 +18,12 @@ export const transactionSchema = z.object({
 
 export type Transaction = z.infer<typeof transactionSchema>;
 
-export const transactionFieldsSchema = z.strictObject(
-  transactionSchema.omit({ id: true }).shape,
-);
+const transactionFieldsBaseSchema = transactionSchema.omit({ id: true }).shape;
+
+export const transactionFieldsSchema = z.strictObject({
+  ...transactionFieldsBaseSchema,
+  merchant: transactionFieldsBaseSchema.merchant.trim(),
+  notes: transactionFieldsBaseSchema.notes.trim(),
+});
 
 export type TransactionFields = z.infer<typeof transactionFieldsSchema>;

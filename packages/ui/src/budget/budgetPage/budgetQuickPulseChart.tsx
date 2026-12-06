@@ -66,7 +66,7 @@ export const BudgetQuickPulseChart: React.FC<Props> = ({
                   spent > budgeted ? "bg-danger-600" : "bg-success-600",
                 )}
                 style={{
-                  width: `${Math.min(1, spent / budgeted) * 100}%`,
+                  width: `${Math.min(1, Math.max(spent, 0) / budgeted) * 100}%`,
                 }}
               />
             </div>

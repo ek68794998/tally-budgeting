@@ -11,6 +11,22 @@ import {
 
 export const MaxTransactionsPerPage = 100;
 
+export const transactionFilterFields = [
+  "account",
+  "accountName",
+  "amount",
+  "category",
+  "date",
+  "id",
+  "merchant",
+  "notes",
+  "oneTime",
+  "subcategory",
+  "text",
+] as const satisfies string[];
+
+export type TransactionFilterField = (typeof transactionFilterFields)[number];
+
 export const getTransactionsParamsSchema = z.object({
   ...createFilterParamsSchema().shape,
   ...createPaginationParamsSchema(MaxTransactionsPerPage).shape,

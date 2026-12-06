@@ -7,7 +7,7 @@ import {
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SelectCategory } from "../../common/selectCategory";
-import { EditModalFooter } from "../../modal/editModalFooter";
+import { EditModalForm } from "../../modal/editModalForm";
 import { buildSelection, heroUiCollectionStubs } from "../../testing/heroUi";
 import { SubcategoryEditModal } from "./subcategoryEditModal";
 
@@ -18,8 +18,10 @@ vi.mock("@heroui/react", async (importOriginal) => {
 vi.mock("../../common/selectCategory", () => ({
   SelectCategory: vi.fn(() => <div data-testid="select-category" />),
 }));
-vi.mock("../../modal/editModalFooter", () => ({
-  EditModalFooter: vi.fn(() => <div data-testid="edit-modal-footer" />),
+vi.mock("../../modal/editModalForm", () => ({
+  EditModalForm: vi.fn(({ children }: { children: React.ReactNode }) => (
+    <div data-testid="edit-modal-form">{children}</div>
+  )),
 }));
 
 const modalState = dangerouslyMockPartial<ReturnType<typeof useDisclosure>>({
@@ -27,7 +29,7 @@ const modalState = dangerouslyMockPartial<ReturnType<typeof useDisclosure>>({
   onOpenChange: vi.fn(),
 });
 
-const lastFooterProps = () => vi.mocked(EditModalFooter).mock.lastCall?.[0];
+const lastFormProps = () => vi.mocked(EditModalForm).mock.lastCall?.[0];
 
 const selectBudgetType = (key: string) => {
   act(() => {
@@ -71,7 +73,7 @@ describe("SubcategoryEditModal", () => {
         buildCategory({ id: 4 }),
       );
     });
-    await act(() => lastFooterProps()?.onSave(false) ?? Promise.resolve());
+    await act(() => lastFormProps()?.onSave(false) ?? Promise.resolve());
 
     expect(onSaveAsync).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -81,7 +83,7 @@ describe("SubcategoryEditModal", () => {
     );
 
     act(() => {
-      lastFooterProps()?.onSaveError(new Error("nope"));
+      lastFormProps()?.onSaveError(new Error("nope"));
     });
 
     expect(addToast).toHaveBeenCalledOnce();
@@ -116,6 +118,6 @@ describe("SubcategoryEditModal", () => {
       />,
     );
 
-    expect(screen.queryByTestId("edit-modal-footer")).toBeNull();
+    expect(screen.queryByTestId("edit-modal-form")).toBeNull();
   });
 });

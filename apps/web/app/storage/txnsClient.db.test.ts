@@ -88,6 +88,15 @@ describe("TxnsClient", () => {
 
     it.each([
       { expected: [1], filter: "merchant like 'Coffee'" },
+      { expected: [1], filter: "merchant like 'cOFFEE'" },
+      { expected: [], filter: "merchant like '%'" },
+      { expected: [1], filter: "notes like 'LATTE'" },
+      { expected: [2], filter: "category like 'groc'" },
+      { expected: [1, 3], filter: "accountName like 'checking'" },
+      { expected: [1], filter: "text like 'latte'" },
+      { expected: [2], filter: "text like 'groceries'" },
+      { expected: [1, 3], filter: "text like 'CHECKING'" },
+      { expected: [3], filter: "text like 'gamma'" },
       { expected: [2, 3], filter: "amount gt 600" },
       { expected: [2, 3], filter: "amount ge 1000" },
       { expected: [1], filter: "amount lt 1000" },
@@ -100,11 +109,13 @@ describe("TxnsClient", () => {
       { expected: [1, 2], filter: "oneTime eq false" },
       { expected: [2], filter: "unknownField eq 2" },
       { expected: [], filter: "merchant eq true" },
-      // Expressions joined with `and` are currently combined with OR.
       {
-        expected: [1, 2],
+        expected: [],
         filter: "merchant like 'Alpha' and merchant like 'Beta'",
       },
+      { expected: [], filter: "text like 'coffee' and subcategory in 2" },
+      { expected: [2], filter: "text like 'market' and subcategory in 2" },
+      { expected: [3], filter: "account eq 1 and oneTime eq true" },
     ])("filters with `$filter`", async ({ expected, filter }) => {
       await expect(getIdsAsync(createClient(), { filter })).resolves.toEqual(
         expected,
