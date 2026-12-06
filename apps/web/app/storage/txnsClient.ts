@@ -1,6 +1,4 @@
 import { toArray } from "@ekumlin/typescript-toolkit/collections";
-import { possibleNumberToNumber } from "@ekumlin/typescript-toolkit/number";
-import { isBoolean } from "@ekumlin/typescript-toolkit/types";
 import { MaxTransactionsPerPage } from "@tally/data-models/contracts/api/getTransactions";
 import {
   type Transaction,
@@ -14,22 +12,18 @@ import {
 import { subcategoryRowSchema } from "@tally/data-models/database/subcategoryRow";
 import { txnRowSchema } from "@tally/data-models/database/txnRow";
 import { parseODataLiteFilter } from "@tally/utilities/oData/parse";
-import {
-  type ODataLiteFilterExpression,
-  type ODataLiteFilterOperator,
-} from "@tally/utilities/oData/types";
-import { type ExpressionBuilder, type StringReference } from "kysely";
+import { type StringReference } from "kysely";
 import { type DateTime } from "luxon";
+import { TableName as AssetTableName } from "./assetsClient";
 import { type Database } from "./database";
 import { DatabaseClient } from "./databaseClient";
 import {
   applyPagination,
-  buildLikePattern,
   getOrderDirection,
   getQueryCountAsync,
-  parseInValues,
 } from "./helpers";
 import { TableName as SubcategoryTableName } from "./subcategoriesClient";
+import { applyTxnFilters } from "./txnFilters";
 import { type GetAllQueryResult, type GetRowsOptions } from "./types";
 
 export const TableName = "txn" as const satisfies keyof Database;
@@ -65,7 +59,8 @@ export class TxnsClient extends DatabaseClient {
         `${TableName}.subcategory`,
         `${SubcategoryTableName}.id`,
       )
-      .where((qb) => applyFilters(qb, filterExpressions));
+      .leftJoin(AssetTableName, `${TableName}.account`, `${AssetTableName}.id`)
+      .where((eb) => applyTxnFilters(eb, filterExpressions));
 
     const countResult = await getQueryCountAsync(query, `${TableName}.id`);
 
@@ -162,71 +157,6 @@ export class TxnsClient extends DatabaseClient {
     return numUpdatedRows > 0n;
   }
 }
-
-const comparisonOperators = {
-  eq: "=",
-  ge: ">=",
-  gt: ">",
-  le: "<=",
-  lt: "<",
-  ne: "<>",
-} as const satisfies Record<
-  Exclude<ODataLiteFilterOperator, "like" | "in">,
-  string
->;
-
-const applyFilters = (
-  queryBuilder: ExpressionBuilder<Database, typeof TableName>,
-  filterExpressions: ODataLiteFilterExpression[],
-) => {
-  const conditions = filterExpressions.map((fe) => {
-    const column = mapFilterFieldToColumn(fe.field);
-
-    if (fe.operator === "like") {
-      return queryBuilder.eb(column, "like", buildLikePattern(fe.value));
-    }
-
-    if (fe.operator === "in") {
-      const values = parseInValues(fe.value, possibleNumberToNumber);
-      return queryBuilder.eb(column, "in", values);
-    }
-
-    // Kysely doesn't permit us to send Boolean values for comparison
-    // if the database has no Boolean columns.
-    const value = isBoolean(fe.value) ? `${fe.value}` : fe.value;
-
-    return queryBuilder.eb(column, comparisonOperators[fe.operator], value);
-  });
-
-  if (conditions.length === 0) {
-    // All transaction IDs should be greater than zero.
-    // This is done because an empty `or` clause would match no rows.
-    conditions.push(queryBuilder.eb("txn.id", ">", 0));
-  }
-
-  return queryBuilder.or(conditions);
-};
-
-const mapFilterFieldToColumn = (
-  field: string,
-): StringReference<Database, typeof TableName> => {
-  switch (field) {
-    case "account":
-      return `${TableName}.account`;
-    case "subcategory":
-      return `${TableName}.subcategory`;
-    case "amount":
-      return `${TableName}.amount_cents`;
-    case "date":
-      return `${TableName}.date`;
-    case "merchant":
-      return `${TableName}.merchant`;
-    case "oneTime":
-      return `${TableName}.one_time`;
-    default:
-      return `${TableName}.id`;
-  }
-};
 
 const mapSortFieldToColumn = (
   field: string,
