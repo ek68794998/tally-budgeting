@@ -46,7 +46,7 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "0.5.17",
+    "@electric-sql/pglite": "0.6.1",
     "@tally/eslint-config": "workspace:*",
     "@tally/typescript-config": "workspace:*",
     "@testing-library/jest-dom": "^6.9.1",
@@ -57,7 +57,7 @@
     "@types/pg": "8.23.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "eslint": "10.13.0",
+    "eslint": "10.16.0",
     "typescript": "5.9.2"
   }
 }

@@ -10,23 +10,23 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@next/eslint-plugin-next": "16.4.5",
+    "@next/eslint-plugin-next": "16.5.0",
     "@vitest/eslint-plugin": "1.6.28",
-    "eslint": "10.13.0",
-    "eslint-config-prettier": "^10.1.1",
-    "eslint-plugin-better-tailwindcss": "4.10.0",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-better-tailwindcss": "4.11.0",
     "eslint-plugin-jsdoc": "^60.1.0",
     "eslint-plugin-only-warn": "^1.2.1",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-prefer-arrow": "^1.2.3",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-sort-destructure-keys": "^3.0.0",
-    "eslint-plugin-turbo": "2.11.10",
+    "eslint-plugin-sort-destructure-keys": "3.0.0",
+    "eslint-plugin-turbo": "2.11.13",
     "eslint-plugin-typescript-sort-keys": "^3.3.0",
     "eslint-plugin-unicorn": "80.0.0",
     "globals": "^16.3.0",
     "typescript": "^5.9.2",
-    "typescript-eslint": "8.72.1"
+    "typescript-eslint": "8.74.0"
   }
 }

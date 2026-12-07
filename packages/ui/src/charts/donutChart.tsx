@@ -5,7 +5,7 @@ import {
   tooltipPayloadSchema,
 } from "@tally/data-models/thirdParty/recharts";
 import { useTranslations } from "next-intl";
-import React from "react";
+import type React from "react";
 import {
   Cell,
   Legend,
