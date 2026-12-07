@@ -441,7 +441,7 @@
       "addOne": "New Transaction",
       "categoriesAll": "All Categories",
       "categoriesSome": "{count} {count, plural, =1 {category} other {categories}}",
-      "filterPlaceholder": "Search merchants…",
+      "filterPlaceholder": "Search transactions…",
       "linkedFilter": "Showing linked transactions",
       "noneFound": "No transactions found.",
       "noneMatched": "No transactions matched your search.",

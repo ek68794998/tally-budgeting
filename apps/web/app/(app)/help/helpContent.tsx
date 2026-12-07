@@ -40,7 +40,7 @@ export const HelpContent: React.FC<Props> = async ({ topic }) => {
   const { default: Content } = await helpContentLoaders[locale][topic]();
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 pb-1">
       <Content />
       <div className="text-xs text-default-600">{t("aiDisclaimer")}</div>
     </div>
