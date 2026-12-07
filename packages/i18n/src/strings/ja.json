@@ -441,7 +441,7 @@
       "addOne": "新規取引",
       "categoriesAll": "すべてのカテゴリー",
       "categoriesSome": "{count}件のカテゴリー",
-      "filterPlaceholder": "店舗を検索…",
+      "filterPlaceholder": "取引を検索…",
       "linkedFilter": "リンクされた取引を表示中",
       "noneFound": "取引が見つかりません。",
       "noneMatched": "検索に一致する取引はありません。",
