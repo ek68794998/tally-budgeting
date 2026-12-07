@@ -47,6 +47,13 @@
         "classAttributes": ["class", "classNames?"]
       }
     },
+    "typescript-language-server": {
+      "initialization_options": {
+        "tsserver": {
+          "path": "node_modules/typescript-language-server-tsserver/lib/tsserver.js"
+        }
+      }
+    },
     "vtsls": {
       "settings": {
         "typescript": {
