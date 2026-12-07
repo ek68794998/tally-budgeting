@@ -117,7 +117,7 @@ export const BudgetActionItems: React.FC<Props> = ({ data, periodEnd }) => {
                   className={twMerge(
                     iconFgClassName,
                     iconBgClassName,
-                    "flex h-9 w-9 items-center justify-center rounded-lg",
+                    "flex size-9 items-center justify-center rounded-lg",
                   )}
                 >
                   <IconComponent />

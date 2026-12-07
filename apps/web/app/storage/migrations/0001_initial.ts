@@ -1,4 +1,5 @@
-import { type Kysely, type Migration, sql } from "kysely";
+import { type Kysely, sql } from "kysely";
+import { type Migration } from "kysely/migration";
 
 const upAsync = async (db: Kysely<unknown>): Promise<void> => {
   // Databases created from the legacy init.sql already have the full schema.

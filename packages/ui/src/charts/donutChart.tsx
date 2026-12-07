@@ -14,7 +14,10 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
-import { type ContentType as DefaultLegendContentType } from "recharts/types/component/DefaultLegendContent";
+import {
+  type ContentType as DefaultLegendContentType,
+  type LegendPayload,
+} from "recharts/types/component/DefaultLegendContent";
 import {
   type NameType,
   type ValueType,
@@ -28,6 +31,11 @@ interface DonutData {
   name: string;
   value: number;
 }
+
+const legendEntryPayloadSchema = pieChartItemDataSchema.pick({ value: true });
+
+const getLegendEntryValue = (entry: LegendPayload): number =>
+  legendEntryPayloadSchema.safeParse(entry.payload).data?.value ?? Number.NaN;
 
 interface DonutLegendProps {
   enabled?: boolean;
@@ -111,7 +119,7 @@ export const DonutChart: React.FC<Props> = ({
 
     payloadEntries.sort((a, b) => {
       if (legend.sortBy === "value") {
-        return Number(b.payload?.value) - Number(a.payload?.value);
+        return getLegendEntryValue(b) - getLegendEntryValue(a);
       }
 
       if (legend.sortBy === "name") {
