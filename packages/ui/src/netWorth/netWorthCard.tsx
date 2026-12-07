@@ -34,11 +34,7 @@ export const NetWorthCard: React.FC<Props> = ({
     .filter((s) => {
       const snapshotDate = DateTime.fromISO(s.date);
 
-      if (!snapshotDate.isValid) {
-        return false;
-      }
-
-      return snapshotDate < today;
+      return snapshotDate.isValid ? snapshotDate < today : false;
     })
     .sort((a, b) => a.date.localeCompare(b.date));
 

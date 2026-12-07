@@ -38,13 +38,9 @@ export const SelectAccount: React.FC<Props> = ({
   const tHidden = useTranslations("settings.hiddenProviders");
 
   const availableAccounts = assets
-    .filter(({ active, provider }) => {
-      if (!showInactive && !active) {
-        return false;
-      }
-
-      return !showOnlyWithProvider || !!provider;
-    })
+    .filter(({ active, provider }) =>
+      !showInactive && !active ? false : !showOnlyWithProvider || !!provider,
+    )
     .sort((a, b) => a.name.localeCompare(b.name));
 
   // Always shown: uploading or editing transactions for an old account is legitimate.
