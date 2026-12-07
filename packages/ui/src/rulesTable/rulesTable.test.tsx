@@ -105,6 +105,32 @@ describe("RulesTable", () => {
     });
   });
 
+  it("shows the category once categories finish loading after the rules", () => {
+    vi.mocked(useRulesTable).mockReturnValue(buildState());
+    vi.mocked(useCategories).mockReturnValue({
+      categories: [],
+      error: null,
+      isLoading: true,
+      refetch: vi.fn(),
+      subcategories: [],
+    });
+
+    const { rerender } = render(<RulesTable />);
+
+    expect(screen.queryByText("Dining")).not.toBeInTheDocument();
+
+    vi.mocked(useCategories).mockReturnValue({
+      categories: [],
+      error: null,
+      isLoading: false,
+      refetch: vi.fn(),
+      subcategories: [buildSubcategory({ id: 2, label: "Dining" })],
+    });
+    rerender(<RulesTable />);
+
+    expect(screen.getByText("Dining")).toBeInTheDocument();
+  });
+
   it("wires each row's actions to the table state", () => {
     const state = buildState();
     vi.mocked(useRulesTable).mockReturnValue(state);

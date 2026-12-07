@@ -118,9 +118,5 @@ const parseODataValue = (raw: string): ODataLiteFilterExpression["value"] => {
 
   const isoDateRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/;
 
-  if (isoDateRegex.test(raw)) {
-    return new Date(raw);
-  }
-
-  return raw;
+  return isoDateRegex.test(raw) ? new Date(raw) : raw;
 };

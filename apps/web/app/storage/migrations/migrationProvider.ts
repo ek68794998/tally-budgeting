@@ -1,4 +1,4 @@
-import { type Migration, type MigrationProvider } from "kysely";
+import { type Migration, type MigrationProvider } from "kysely/migration";
 import { initialMigration } from "./0001_initial";
 import { appSettingMigration } from "./0002_app_setting";
 import { appSettingJsonbMigration } from "./0003_app_setting_jsonb";

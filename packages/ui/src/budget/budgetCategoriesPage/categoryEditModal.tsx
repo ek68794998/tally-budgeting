@@ -11,7 +11,7 @@ import {
 import { type Category } from "@tally/data-models/contracts/category";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { EditModalFooter } from "../../modal/editModalFooter";
+import { EditModalForm } from "../../modal/editModalForm";
 
 interface Props {
   category: Category | null;
@@ -58,14 +58,7 @@ export const CategoryEditModal: React.FC<Props> = ({
                   })
                 : t("budget.categoriesEdit.newCategory")}
             </ModalHeader>
-            <ModalBody>
-              <Input
-                label={t("budget.categoriesEdit.categoryColumns.label")}
-                onValueChange={setLabel}
-                value={label}
-              />
-            </ModalBody>
-            <EditModalFooter
+            <EditModalForm
               isSaveDisabled={!canSave}
               onClose={onClose}
               onSave={async () => {
@@ -82,7 +75,15 @@ export const CategoryEditModal: React.FC<Props> = ({
                   title: t("error.api.errorTitle"),
                 })
               }
-            />
+            >
+              <ModalBody>
+                <Input
+                  label={t("budget.categoriesEdit.categoryColumns.label")}
+                  onValueChange={setLabel}
+                  value={label}
+                />
+              </ModalBody>
+            </EditModalForm>
           </>
         )}
       </ModalContent>

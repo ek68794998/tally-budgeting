@@ -1,4 +1,5 @@
 import { type SharedSelection } from "@heroui/react";
+import { type TransactionFilterField } from "@tally/data-models/contracts/api/getTransactions";
 import { type Asset } from "@tally/data-models/contracts/asset";
 import {
   DefaultSubcategoryId,
@@ -48,6 +49,10 @@ export const getTransactionsTableData = (
     convertTransactionToTableData(transaction, conversionData),
   );
 
+interface TransactionFilterExpression extends ODataLiteFilterExpression {
+  field: TransactionFilterField;
+}
+
 interface TransactionsFilterInput {
   accountIds: SharedSelection;
   oneTimeOnly: boolean;
@@ -64,12 +69,12 @@ export const buildTransactionsFilter = ({
   searchValue,
   subcategoryIds,
 }: TransactionsFilterInput): string => {
-  const filterExpressions: ODataLiteFilterExpression[] = [];
+  const filterExpressions: TransactionFilterExpression[] = [];
   const searchString = searchValue.trim();
 
   if (searchString) {
     filterExpressions.push({
-      field: "merchant",
+      field: "text",
       operator: "like",
       value: searchString,
     });

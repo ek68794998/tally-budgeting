@@ -1,7 +1,12 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { type PropsWithChildren } from "react";
 
-export const createQueryClientWrapper = () => {
+interface QueryClientWrapper {
+  queryClient: QueryClient;
+  wrapper: React.FC<PropsWithChildren>;
+}
+
+export const createQueryClientWrapper = (): QueryClientWrapper => {
   const queryClient = new QueryClient({
     defaultOptions: {
       mutations: { retry: false },
@@ -9,9 +14,10 @@ export const createQueryClientWrapper = () => {
     },
   });
 
-  const QueryClientWrapper: React.FC<PropsWithChildren> = ({ children }) => (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  );
-
-  return { queryClient, wrapper: QueryClientWrapper };
+  return {
+    queryClient,
+    wrapper: ({ children }: PropsWithChildren) => (
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    ),
+  };
 };

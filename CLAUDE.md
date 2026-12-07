@@ -41,7 +41,7 @@ pnpm fix:biome    # Auto-fix Biome formatting
 All generated code must past type checks and linting.
 
 - Prefer `interface` over `type`; never use `enum` (use string literal unions instead).
-- Prefer `const` lambda variables to `function` declarations (as both locals and members).
+- Prefer `const` lambda variables to `function` declarations (in local declarations).
 - Use descriptive variable names.
 - Keep functions small and focused.
 - Write tests for new functionality.
@@ -65,3 +65,4 @@ All generated code must past type checks and linting.
 ## Project-Specific Patterns
 
 - The web app doesn't use path aliases like `@/`. All imports are relative or workspace references.
+- Prefer exact versions for NPM packages instead of `^` versions to avoid an install unexpectedly upgrading versions.

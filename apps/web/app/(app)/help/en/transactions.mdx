@@ -2,11 +2,15 @@ The Transactions page lists every transaction you've imported or entered. Your b
 
 ## Browsing Transactions
 
-- Search by merchant, or use the filters to narrow the list to specific accounts or categories. Turn on **One-time only** to show only one-time purchases.
+- Search by merchant, notes, category or account name. Letter case doesn't matter.
+- Use the filters to narrow the list to specific accounts or categories. Turn on **One-time only** to show only one-time purchases.
+- Search and filters work together: only transactions that match all of them are shown.
 - Select a column header to sort by it.
 - Use the **⋯** menu on a row to **Edit**, **Duplicate** or **Delete** a transaction.
 
 Each transaction has a date, merchant, category, account, type (**Income** or **Expense**), amount and optional notes. You can also mark whether a purchase felt **Worth It**, **Neutral** or **Not Worth It**.
+
+When editing, press **Enter** to save. In a multi-line field such as **Notes**, **Enter** adds a new line, so press **Cmd+Enter** (or **Ctrl+Enter**) to save instead.
 
 ## One-Time Purchases
 
@@ -25,7 +29,7 @@ Most banks and brokerages can export your history as a CSV file. To import one:
 3. Drop in the CSV file. Tally previews the result before saving anything:
    - **Categorized**: matched one of your known merchants.
    - **Uncategorized**: didn't match a known merchant. Select **Auto-categorize** to create a rule for it.
-   - **Ignored**: rows that aren't transactions, such as notes or summary lines in the file.
+   - **Ignored**: rows that aren't transactions, such as notes or summary lines in the file, and some transfers or credit card payments between your own accounts, so they aren't counted twice.
    - **Failed**: rows Tally couldn't read.
 4. After adding rules, select **Re-run Categorization** to update the preview.
 5. Select **Confirm & Save** to import the transactions.

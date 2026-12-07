@@ -66,15 +66,15 @@ describe("TransactionsTableControls", () => {
   it("debounces the merchant search into a filter", () => {
     const { onFilterChange } = renderControls();
 
-    fireEvent.change(screen.getByPlaceholderText("Search merchants…"), {
+    fireEvent.change(screen.getByPlaceholderText("Search transactions…"), {
       target: { value: "coffee" },
     });
 
-    expect(onFilterChange).not.toHaveBeenCalledWith("merchant like 'coffee'");
+    expect(onFilterChange).not.toHaveBeenCalledWith("text like 'coffee'");
 
     flushDebounce();
 
-    expect(onFilterChange).toHaveBeenLastCalledWith("merchant like 'coffee'");
+    expect(onFilterChange).toHaveBeenLastCalledWith("text like 'coffee'");
   });
 
   it("shows sorted account and category filters and applies them", () => {

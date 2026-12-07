@@ -20,10 +20,5 @@ export const formatTimestamp = (): string => new Date().toISOString();
 
 export const formatData = (
   data: Record<string, unknown> | undefined,
-): string => {
-  if (!data || Object.keys(data).length === 0) {
-    return "";
-  }
-
-  return `:: ${JSON.stringify(data, null, 2)}`;
-};
+): string =>
+  data && Object.keys(data).length ? `:: ${JSON.stringify(data, null, 2)}` : "";
