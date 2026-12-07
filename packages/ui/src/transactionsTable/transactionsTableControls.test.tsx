@@ -66,7 +66,7 @@ describe("TransactionsTableControls", () => {
   it("debounces the merchant search into a filter", () => {
     const { onFilterChange } = renderControls();
 
-    fireEvent.change(screen.getByPlaceholderText("Search merchants…"), {
+    fireEvent.change(screen.getByPlaceholderText("Search transactions…"), {
       target: { value: "coffee" },
     });
 

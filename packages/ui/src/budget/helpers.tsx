@@ -120,11 +120,7 @@ export const calculateBudgetScore = (
     savingsRate >= 0.15 &&
     budgetToIncomeRatio <= 0.85; // Budget should leave 15%+ unallocated
 
-  if (isPerfect) {
-    return 10;
-  }
-
-  return Math.max(0, Math.min(9.5, score));
+  return isPerfect ? 10 : Math.max(0, Math.min(9.5, score));
 };
 
 export const getBudgetScoreColor = (

@@ -109,11 +109,9 @@ export const TransactionsUploadProvider: React.FC<React.PropsWithChildren> = ({
     (file: File | null, isValidationOnly: boolean) => {
       setUploadResponse(null);
 
-      if (!file) {
-        return Promise.resolve(false);
-      }
-
-      return uploadFile(file, account, isValidationOnly, uploadCallbacks);
+      return file
+        ? uploadFile(file, account, isValidationOnly, uploadCallbacks)
+        : Promise.resolve(false);
     },
     [account, uploadCallbacks],
   );

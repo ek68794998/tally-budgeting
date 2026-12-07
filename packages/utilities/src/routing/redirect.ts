@@ -14,11 +14,9 @@ export const getSafeRedirectPath = (value: unknown): string => {
   try {
     const url = new URL(value, placeholderOrigin);
 
-    if (url.origin !== placeholderOrigin) {
-      return fallbackPath;
-    }
-
-    return `${url.pathname}${url.search}${url.hash}`;
+    return url.origin === placeholderOrigin
+      ? `${url.pathname}${url.search}${url.hash}`
+      : fallbackPath;
   } catch {
     return fallbackPath;
   }
