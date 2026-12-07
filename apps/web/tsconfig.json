@@ -5,7 +5,8 @@
       {
         "name": "next"
       }
-    ]
+    ],
+    "types": ["mdx", "node"]
   },
   "exclude": ["node_modules"],
   "extends": "@tally/typescript-config/nextjs.json",
