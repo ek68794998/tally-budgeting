@@ -37,7 +37,7 @@
     "nextjs-toploader": "^3.9.17",
     "pg": "8.23.1",
     "postcss": "8.5.34",
-    "rate-limiter-flexible": "^9.1.1",
+    "rate-limiter-flexible": "^11.7.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwind-merge": "3.7.3",
