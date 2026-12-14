@@ -46,7 +46,7 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "0.6.1",
+    "@electric-sql/pglite": "0.6.3",
     "@tally/eslint-config": "workspace:*",
     "@tally/typescript-config": "workspace:*",
     "@testing-library/jest-dom": "^6.9.1",
